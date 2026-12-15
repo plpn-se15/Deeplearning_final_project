@@ -8,6 +8,7 @@
 | B · 작은 배치 | 8장 평균 손실로 매번 갱신 |
 | C · 기울기 누적 | 8장씩 4번 기울기를 모은 뒤 한 번 갱신 (각 손실을 1/4로 반영) |
 
+
 ## 파일 구성
 
 | 파일 | 내용 |
@@ -16,12 +17,14 @@
 | `video_4jang.py` | 영상용 4장 실험 (처음 32장만 실행, 갱신 횟수와 A 대비 차이 출력) |
 | `requirements.txt` | 필요한 패키지 목록 |
 
+
 ## 실행 환경
 
 - Python 3.12 이상 (CPU만으로 실행 가능, GPU 불필요)
 - 필요한 패키지
   - `torch`
   - `scikit-learn`
+
 
 ## 실행 방법
 
@@ -30,15 +33,15 @@
 pip install -r requirements.txt
 
 # 2. A·B·C 실험 실행 (결과표 출력)
-python grad_accum_BC.py
+python grad_accum.py
 
 # 3. 영상용 4장 실험 실행
-python video_4jang.py
+python experiment.py
 ```
 
-- 두 파일은 **같은 폴더**에 있어야 합니다. `video_4jang.py`가 `grad_accum_BC.py`의 데이터, 모델, 초기 가중치를 불러옵니다.
-- `video_4jang.py`의 `SMALL` 값을 바꾸면 한 번에 처리하는 사진 수를 바꿔 실험할 수 있습니다.
-- Windows에서 `python` 명령이 안 되면 `py`로 바꿔 실행하세요 (예: `py grad_accum_BC.py`).
+- 두 파일은 **같은 폴더**에 있어야 합니다. `experiment.py`가 `grad_accum.py`의 데이터, 모델, 초기 가중치를 불러옵니다.
+- `experiment.py`의 `SMALL` 값을 바꾸면 한 번에 처리하는 사진 수를 바꿔 실험할 수 있습니다.
+
 
 ## 실행 결과 예시
 
